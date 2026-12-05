@@ -1,0 +1,9 @@
+# Commands that prove work is done. Source: .github/workflows/ci.yml (jobs `test` and `evals`).
+# .claude/hooks/fast-gates.sh runs each `fast` before git commit and git push.
+# CI runs no lint, format or type check (ruff.toml exists, but no workflow runs ruff).
+# `fast` is the CI grader check on the committed eval outputs: it reads JSON only and takes under 1 s.
+stacks:
+  python:
+    setup: pip install pytest && pip install git+https://github.com/OrenSegal/litmus.git@v0.2.0
+    fast: python3 -m litmus.cli gate evals --baseline evals/baseline.json
+    verify: python3 -m pytest skills/signal-scout/scripts/ -v && python3 evals/pipeline/run.py -v

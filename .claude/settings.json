@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip install pytest)",
+      "Bash(pip install git+https://github.com/OrenSegal/litmus.git@v0.2.0)",
+      "Bash(python3 -m litmus.cli gate evals --baseline evals/baseline.json)",
+      "Bash(python3 -m pytest skills/signal-scout/scripts/ -v)",
+      "Bash(python3 -m pytest *)",
+      "Bash(python3 evals/pipeline/run.py -v)",
+      "Bash(git status)",
+      "Bash(git status *)",
+      "Bash(git diff)",
+      "Bash(git diff *)",
+      "Bash(git log)",
+      "Bash(git log *)",
+      "Bash(git show)",
+      "Bash(git show *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/fast-gates.sh",
+            "timeout": 180,
+            "statusMessage": "Running .brigade fast gates before commit/push"
+          }
+        ]
+      }
+    ]
+  }
+}
