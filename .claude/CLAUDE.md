@@ -1,4 +1,4 @@
-@AGENTS.md
+@../AGENTS.md
 
 ## Gates (Claude Code harness)
 
