@@ -107,19 +107,11 @@ For the next step, use [signal-outreach](https://github.com/OrenSegal/signal-ski
 
 ## Install
 
-The marketplace and git methods install the skill from this repo. The npm package (1.0.1) is older than this repo, so `npx signal-scout` installs an earlier version of the skill.
+Install from this repo with the plugin marketplace, git or the bundled installer.
 
-### npx (no clone needed, older version)
+Do not use `npx signal-scout` for now. The published npm package (1.0.1) installs an older version of the skill, and with `--dir` it first deletes everything in the folder you name.
 
-```bash
-npx signal-scout
-```
-
-The published npm package (1.0.1) copies the skill into `~/.agents/skills/signal-scout` only. Codex and OpenCode read that folder; Claude Code does not. For Claude Code, point it at the Claude Code folder with `--dir`:
-
-```bash
-npx signal-scout --dir ~/.claude/skills/signal-scout
-```
+### Bundled installer
 
 The installer in this repo (`node bin/install.js` from a clone) copies the skill into the folder of each tool it finds on your machine:
 
@@ -219,7 +211,7 @@ python3 skills/signal-scout/scripts/generate_report.py analysis.json outputs/sig
 
 - Python 3.10+ (stdlib only, no pip install required) for the report generator
 - Claude Code or OpenCode with `websearch`, `webfetch`, and `bash` tools available
-- Node.js 16+, only if installing via `npx`
+- Node.js 16+, only for the bundled installer
 
 ## License
 
